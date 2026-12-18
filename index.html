@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evelyn Rocio Rotela Cabral | Abogada · Excelencia Jurídica UBA</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display / Cinzel para acentos de alta gama -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Configuración personalizada de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Cinzel', 'serif'],
+                    },
+                    colors: {
+                        obsidian: {
+                            950: '#04060A',
+                            900: '#070B14',
+                            800: '#0D1322',
+                            700: '#161F36',
+                        },
+                        champagne: {
+                            300: '#F2E2B6',
+                            400: '#E5CA84',
+                            500: '#D4AF37',
+                            600: '#B59124',
+                        },
+                        cyber: {
+                            400: '#38BDF8',
+                            500: '#0EA5E9',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Estilos personalizados para Glassmorphism, scroll y animaciones de revelación -->
+    <style>
+        body {
+            background-color: #04060A;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+
+        /* Fondo de grilla futurista sutil */
+        .bg-grid-pattern {
+            background-size: 50px 50px;
+            background-image: 
+                linear-gradient(to right, rgba(212, 175, 55, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+        }
+
+        /* Tarjetas Glassmorphism de alto nivel */
+        .glass-card {
+            background: rgba(13, 19, 34, 0.55);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(212, 175, 55, 0.4);
+            transform: translateY(-6px);
+            box-shadow: 0 25px 50px -12px rgba(212, 175, 55, 0.12);
+        }
+
+        /* Texto con gradiente Oro Champán */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #F2E2B6 0%, #D4AF37 50%, #B59124 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Texto con gradiente Cian Futurista */
+        .text-cyber-gradient {
+            background: linear-gradient(135deg, #FFFFFF 0%, #38BDF8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Animaciones al hacer scroll (Reveal) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Barra de scroll personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #04060A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+        
+        /* Scroll interno del chat */
+        .chat-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .chat-scroll::-webkit-scrollbar-thumb {
+            background: rgba(212, 175, 55, 0.4);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-obsidian-950 text-slate-100 antialiased selection:bg-champagne-500 selection:text-obsidian-950">
+
+    <!-- Luces ambientales de fondo -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-40 -left-40 w-[550px] h-[550px] bg-champagne-500/10 rounded-full blur-[120px] animate-pulse-slow"></div>
+        <div class="absolute top-1/3 -right-40 w-[500px] h-[500px] bg-cyber-500/10 rounded-full blur-[130px] animate-pulse-slow" style="animation-delay: 2s;"></div>
+        <div class="absolute inset-0 bg-grid-pattern opacity-60"></div>
+    </div>
+
+    <!-- Header / Navegación Fija (Sticky) -->
+    <header id="navbar" class="fixed top-0 w-full z-40 transition-all duration-300 border-b border-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Marca y Logo SVG Exclusivo 'ERRC' -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="relative w-11 h-11 flex items-center justify-center rounded-xl bg-obsidian-800/80 border border-champagne-500/40 group-hover:border-champagne-400 transition-all shadow-lg shadow-champagne-500/10">
+                        <!-- Logo Vectorial SVG Exclusivo ERRC -->
+                        <svg viewBox="0 0 100 100" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Marco hexagonal minimalista -->
+                            <path d="M50 6L88 28V72L50 94L12 72V28L50 6Z" stroke="url(#goldGrad)" stroke-width="3.5" stroke-linejoin="round"/>
+                            <!-- Balanza abstracta / Líneas de precisión -->
+                            <path d="M50 20V80" stroke="#38BDF8" stroke-width="2" stroke-opacity="0.7" stroke-linecap="round"/>
+                            <path d="M26 36H74" stroke="url(#goldGrad)" stroke-width="2.5" stroke-linecap="round"/>
+                            <!-- Monograma estilizado ERRC -->
+                            <text x="50" y="61" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="22" fill="url(#goldGrad)" letter-spacing="1.5">ERRC</text>
+                            <defs>
+                                <linearGradient id="goldGrad" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#F2E2B6"/>
+                                    <stop offset="0.5" stop-color="#D4AF37"/>
+                                    <stop offset="1" stop-color="#B59124"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif text-sm sm:text-base font-semibold tracking-wider text-white group-hover:text-champagne-300 transition-colors">E. R. ROTELA CABRAL</span>
+                        <span class="text-[10px] tracking-[0.22em] text-champagne-400 uppercase font-medium">Abogada · UBA</span>
+                    </div>
+                </a>
+
+                <!-- Enlaces de navegación Desktop -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
+                    <a href="#trayectoria" class="hover:text-champagne-300 transition-colors">Trayectoria</a>
+                    <a href="#areas" class="hover:text-champagne-300 transition-colors">Áreas de Práctica</a>
+                    <a href="#metodologia" class="hover:text-champagne-300 transition-colors">Metodología</a>
+                    <a href="#contacto" class="hover:text-champagne-300 transition-colors">Contacto</a>
+                    <a href="#contacto" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-champagne-500 to-champagne-400 text-obsidian-950 font-semibold text-xs uppercase tracking-wider hover:shadow-[0_0_20px_rgba(212,175,55,0.4)] transition-all">
+                        Agendar Consulta
+                    </a>
+                </nav>
+
+                <!-- Botón Menú Móvil -->
+                <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2 rounded-lg text-slate-300 hover:text-champagne-400 hover:bg-obsidian-800/60 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="hidden md:hidden bg-obsidian-900/95 backdrop-blur-xl border-b border-white/10 px-6 py-5 space-y-4">
+            <a href="#trayectoria" class="block text-slate-200 hover:text-champagne-400 font-medium">Trayectoria</a>
+            <a href="#areas" class="block text-slate-200 hover:text-champagne-400 font-medium">Áreas de Práctica</a>
+            <a href="#metodologia" class="block text-slate-200 hover:text-champagne-400 font-medium">Metodología</a>
+            <a href="#contacto" class="block text-slate-200 hover:text-champagne-400 font-medium">Contacto</a>
+            <a href="#contacto" class="block w-full text-center px-5 py-3 rounded-xl bg-champagne-500 text-obsidian-950 font-semibold text-sm uppercase tracking-wider">
+                Agendar Consulta
+            </a>
+        </div>
+    </header>
+
+    <main class="relative z-10">
+
+        <!-- HERO SECTION -->
+        <section id="inicio" class="min-h-screen flex items-center pt-28 pb-16 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto w-full grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Contenido Principal Hero -->
+                <div class="lg:col-span-8 space-y-7 reveal active">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-obsidian-800/80 border border-champagne-500/30 backdrop-blur-md">
+                        <span class="w-2 h-2 rounded-full bg-cyber-400 animate-ping"></span>
+                        <span class="text-xs font-medium tracking-wider text-champagne-300 uppercase">Diploma de Honor UBA · Promedio Histórico del Siglo</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.08]">
+                        Evelyn Rocio <br/>
+                        <span class="font-serif text-gold-gradient">Rotela Cabral</span>
+                    </h1>
+
+                    <p class="text-lg sm:text-xl text-slate-300 max-w-2xl leading-relaxed font-light">
+                        Excelencia jurídica de vanguardia. Graduada en la <strong class="text-white font-medium">Universidad de Buenos Aires</strong> con el promedio más alto del siglo, fusionando rigor legal clásico con estrategia digital e inteligencia artificial aplicada al Derecho.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 pt-3">
+                        <a href="#contacto" class="px-8 py-4 rounded-xl bg-gradient-to-r from-champagne-500 to-champagne-400 text-obsidian-950 font-semibold text-sm uppercase tracking-wider text-center hover:shadow-[0_0_30px_rgba(212,175,55,0.45)] transition-all">
+                            Solicitar Asesoramiento
+                        </a>
+                        <button onclick="openAIChat()" class="px-8 py-4 rounded-xl glass-card text-white font-medium text-sm uppercase tracking-wider flex items-center justify-center gap-2.5 border border-cyber-400/40 hover:border-cyber-400 hover:bg-cyber-400/10 transition-all">
+                            <svg class="w-5 h-5 text-cyber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+                            </svg>
+                            Consultar a la IA Legal
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tarjeta Distintiva Hero (Visual / Emblema) -->
+                <div class="lg:col-span-4 reveal active" style="transition-delay: 200ms;">
+                    <div class="glass-card rounded-3xl p-8 relative overflow-hidden animate-float border-champagne-500/20">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-champagne-500/10 rounded-bl-full blur-xl"></div>
+                        <div class="relative z-10 flex flex-col items-center text-center space-y-5">
+                            <div class="w-24 h-24 rounded-2xl bg-gradient-to-br from-obsidian-700 to-obsidian-900 border border-champagne-500/40 flex items-center justify-center shadow-inner">
+                                <span class="font-serif text-3xl font-bold text-gold-gradient">#1</span>
+                            </div>
+                            <div>
+                                <p class="text-xs uppercase tracking-[0.25em] text-cyber-400 font-semibold mb-1">Récord Académico</p>
+                                <h2 class="font-serif text-2xl font-bold text-white">9.95 / 10</h2>
+                                <p class="text-sm text-slate-400 mt-1">Promedio más alto del siglo<br/>Facultad de Derecho · UBA</p>
+                            </div>
+                            <div class="w-full h-px bg-gradient-to-r from-transparent via-champagne-500/40 to-transparent"></div>
+                            <div class="flex items-center justify-center gap-6 text-xs text-slate-300">
+                                <div class="flex flex-col items-center">
+                                    <span class="text-champagne-300 font-semibold text-sm">Medalla de Oro</span>
+                                    <span class="text-slate-400">Honor UBA</span>
+                                </div>
+                                <div class="w-px h-8 bg-white/10"></div>
+                                <div class="flex flex-col items-center">
+                                    <span class="text-cyber-400 font-semibold text-sm">LegalTech</span>
+                                    <span class="text-slate-400">IA Aplicada</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECCIÓN: SOBRE MÍ / TRAYECTORIA ACADÉMICA -->
+        <section id="trayectoria" class="py-24 px-4 sm:px-6 lg:px-8 relative">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid lg:grid-cols-2 gap-14 items-center">
+                    
+                    <!-- Narrativa -->
+                    <div class="space-y-6 reveal">
+                        <span class="text-xs font-semibold uppercase tracking-[0.25em] text-cyber-400">Trayectoria & Excelencia</span>
+                        <h2 class="text-3xl sm:text-4xl font-serif font-bold text-white">
+                            El máximo rigor jurídico para los <span class="text-gold-gradient">desafíos del futuro</span>
+                        </h2>
+                        <p class="text-slate-300 leading-relaxed font-light">
+                            Egresada de la <strong class="text-white font-medium">Facultad de Derecho de la Universidad de Buenos Aires (UBA)</strong> con el <strong class="text-champagne-300 font-medium">promedio histórico más alto de todo el siglo</strong> y distinguida con Medalla de Oro y Diploma de Honor, Evelyn Rocio Rotela Cabral representa una nueva generación de juristas de élite.
+                        </p>
+                        <p class="text-slate-400 leading-relaxed font-light">
+                            Su práctica profesional trasciende la abogacía tradicional: combina un dominio técnico implacable del derecho argentino e internacional con herramientas de análisis predictivo, ciberseguridad jurídica y estrategia corporativa moderna. Cada caso es abordado con precisión quirúrgica, confidencialidad absoluta y una visión orientada a resultados extraordinarios.
+                        </p>
+
+                        <!-- Insignias clave -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+                            <div class="glass-card rounded-2xl p-4 flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-champagne-500/15 flex items-center justify-center text-champagne-400 shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-semibold text-white">Diploma de Honor</p>
+                                    <p class="text-xs text-slate-400">Distinción Máxima UBA</p>
+                                </div>
+                            </div>
+                            <div class="glass-card rounded-2xl p-4 flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-cyber-500/15 flex items-center justify-center text-cyber-400 shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-semibold text-white">Blindaje Estratégico</p>
+                                    <p class="text-xs text-slate-400">Defensa de Alta Complejidad</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Métricas Animadas -->
+                    <div class="grid grid-cols-2 gap-6 reveal" style="transition-delay: 150ms;">
+                        <div class="glass-card rounded-3xl p-7 text-center space-y-2 border-t-2 border-t-champagne-500">
+                            <span class="block font-serif text-4xl sm:text-5xl font-bold text-gold-gradient counter" data-target="9.95" data-decimals="2">0</span>
+                            <span class="block text-sm font-medium text-white">Promedio Histórico</span>
+                            <span class="block text-xs text-slate-400">#1 del Siglo en la UBA</span>
+                        </div>
+                        <div class="glass-card rounded-3xl p-7 text-center space-y-2 border-t-2 border-t-cyber-400">
+                            <span class="block font-serif text-4xl sm:text-5xl font-bold text-cyber-gradient counter" data-target="100" data-suffix="%">0</span>
+                            <span class="block text-sm font-medium text-white">Compromiso Ético</span>
+                            <span class="block text-xs text-slate-400">Confidencialidad Absoluta</span>
+                        </div>
+                        <div class="glass-card rounded-3xl p-7 text-center space-y-2">
+                            <span class="block font-serif text-4xl sm:text-5xl font-bold text-white counter" data-target="24" data-suffix="/7">0</span>
+                            <span class="block text-sm font-medium text-white">Asistencia IA</span>
+                            <span class="block text-xs text-slate-400">Respuestas Inmediatas</span>
+                        </div>
+                        <div class="glass-card rounded-3xl p-7 text-center space-y-2">
+                            <span class="block font-serif text-4xl sm:text-5xl font-bold text-gold-gradient counter" data-target="6" data-suffix="+">0</span>
+                            <span class="block text-sm font-medium text-white">Especialidades</span>
+                            <span class="block text-xs text-slate-400">Derecho Tradicional & Digital</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: ÁREAS DE PRÁCTICA -->
+        <section id="areas" class="py-24 px-4 sm:px-6 lg:px-8 relative">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                    <span class="text-xs font-semibold uppercase tracking-[0.25em] text-champagne-400">Especialidades</span>
+                    <h2 class="text-3xl sm:text-4xl font-serif font-bold text-white mt-2">Áreas de Práctica</h2>
+                    <p class="text-slate-400 mt-4 font-light">Asesoramiento integral con soluciones jurídicas diseñadas a medida para individuos, ejecutivos y corporaciones.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+                    
+                    <!-- Área 1 -->
+                    <div class="glass-card rounded-3xl p-8 reveal group">
+                        <div class="w-12 h-12 rounded-2xl bg-champagne-500/10 border border-champagne-500/30 flex items-center justify-center text-champagne-400 mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-white mb-3 group-hover:text-champagne-300 transition-colors">Derecho Civil y Comercial</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">Contratos complejos, daños y perjuicios, sucesiones patrimoniales, derechos reales y resolución estratégica de disputas civiles y mercantiles.</p>
+                    </div>
+
+                    <!-- Área 2 -->
+                    <div class="glass-card rounded-3xl p-8 reveal group" style="transition-delay: 100ms;">
+                        <div class="w-12 h-12 rounded-2xl bg-cyber-500/10 border border-cyber-400/30 flex items-center justify-center text-cyber-400 mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-white mb-3 group-hover:text-cyber-400 transition-colors">Derecho Penal Económico</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">Defensa técnica de alta complejidad, delitos económicos y corporativos, cumplimiento normativo (Compliance) y protección de directivos.</p>
+                    </div>
+
+                    <!-- Área 3 -->
+                    <div class="glass-card rounded-3xl p-8 reveal group" style="transition-delay: 200ms;">
+                        <div class="w-12 h-12 rounded-2xl bg-champagne-500/10 border border-champagne-500/30 flex items-center justify-center text-champagne-400 mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-white mb-3 group-hover:text-champagne-300 transition-colors">Derecho Corporativo y Contratos</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">Estructuración societaria, gobierno corporativo, fusiones y adquisiciones (M&A), y redacción blindada de contratos nacionales e internacionales.</p>
+                    </div>
+
+                    <!-- Área 4 -->
+                    <div class="glass-card rounded-3xl p-8 reveal group">
+                        <div class="w-12 h-12 rounded-2xl bg-champagne-500/10 border border-champagne-500/30 flex items-center justify-center text-champagne-400 mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-white mb-3 group-hover:text-champagne-300 transition-colors">Derecho Laboral</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">Asesoramiento estratégico a empresas y ejecutivos, desvinculaciones complejas, negociación colectiva, litigios laborales y prevención de contingencias.</p>
+                    </div>
+
+                    <!-- Área 5 -->
+                    <div class="glass-card rounded-3xl p-8 reveal group border-cyber-400/20" style="transition-delay: 100ms;">
+                        <div class="w-12 h-12 rounded-2xl bg-cyber-500/10 border border-cyber-400/30 flex items-center justify-center text-cyber-400 mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-white mb-3 group-hover:text-cyber-400 transition-colors">Derecho Digital, IA & Datos</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">Regulación de Inteligencia Artificial, protección de datos personales, contratos tecnológicos, propiedad intelectual digital y ciberdelitos.</p>
+                    </div>
+
+                    <!-- Área 6 -->
+                    <div class="glass-card rounded-3xl p-8 reveal group" style="transition-delay: 200ms;">
+                        <div class="w-12 h-12 rounded-2xl bg-champagne-500/10 border border-champagne-500/30 flex items-center justify-center text-champagne-400 mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-white mb-3 group-hover:text-champagne-300 transition-colors">Litigios de Alta Complejidad</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">Representación procesal de máximo nivel ante fueros federales, ordinarios y arbitrales, con estrategia probatoria de precisión.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: METODOLOGÍA / POR QUÉ ELEGIRME -->
+        <section id="metodologia" class="py-24 px-4 sm:px-6 lg:px-8 relative">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                    <span class="text-xs font-semibold uppercase tracking-[0.25em] text-cyber-400">Proceso Estratégico</span>
+                    <h2 class="text-3xl sm:text-4xl font-serif font-bold text-white mt-2">Metodología de Excelencia</h2>
+                    <p class="text-slate-400 mt-4 font-light">Un método estructurado, transparente y respaldado por tecnología de vanguardia.</p>
+                </div>
+
+                <div class="grid md:grid-cols-4 gap-6 relative">
+                    <!-- Línea conectora en desktop -->
+                    <div class="hidden md:block absolute top-1/2 left-0 w-full h-px bg-gradient-to-r from-transparent via-champagne-500/30 to-transparent -translate-y-1/2 z-0"></div>
+
+                    <!-- Paso 1 -->
+                    <div class="glass-card rounded-3xl p-7 relative z-10 reveal">
+                        <span class="font-serif text-3xl font-bold text-champagne-500/40 block mb-4">01</span>
+                        <h3 class="text-lg font-semibold text-white mb-2">Diagnóstico Preciso</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">Evaluación exhaustiva de los hechos, riesgos y marco normativo aplicable con confidencialidad total.</p>
+                    </div>
+
+                    <!-- Paso 2 -->
+                    <div class="glass-card rounded-3xl p-7 relative z-10 reveal" style="transition-delay: 100ms;">
+                        <span class="font-serif text-3xl font-bold text-cyber-400/50 block mb-4">02</span>
+                        <h3 class="text-lg font-semibold text-white mb-2">Estrategia Jurídica</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">Diseño de un plan de acción personalizado, combinando jurisprudencia actualizada y análisis predictivo.</p>
+                    </div>
+
+                    <!-- Paso 3 -->
+                    <div class="glass-card rounded-3xl p-7 relative z-10 reveal" style="transition-delay: 200ms;">
+                        <span class="font-serif text-3xl font-bold text-champagne-500/40 block mb-4">03</span>
+                        <h3 class="text-lg font-semibold text-white mb-2">Ejecución Implacable</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">Representación firme en negociaciones, instancias administrativas o litigios judiciales complejos.</p>
+                    </div>
+
+                    <!-- Paso 4 -->
+                    <div class="glass-card rounded-3xl p-7 relative z-10 reveal" style="transition-delay: 300ms;">
+                        <span class="font-serif text-3xl font-bold text-cyber-400/50 block mb-4">04</span>
+                        <h3 class="text-lg font-semibold text-white mb-2">Seguimiento Continuo</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">Comunicación clara, reportes periódicos y acompañamiento directo hasta la resolución definitiva.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: CONSULTAS Y CONTACTO -->
+        <section id="contacto" class="py-24 px-4 sm:px-6 lg:px-8 relative">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid lg:grid-cols-12 gap-12">
+                    
+                    <!-- Información de Contacto -->
+                    <div class="lg:col-span-5 space-y-8 reveal">
+                        <div>
+                            <span class="text-xs font-semibold uppercase tracking-[0.25em] text-champagne-400">Contacto Directo</span>
+                            <h2 class="text-3xl sm:text-4xl font-serif font-bold text-white mt-2">Inicie su consulta confidencial</h2>
+                            <p class="text-slate-400 mt-4 font-light leading-relaxed">
+                                Atención personalizada en Buenos Aires y asesoramiento virtual para todo el país y el exterior.
+                            </p>
+                        </div>
+
+                        <div class="space-y-5">
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-obsidian-800 border border-champagne-500/30 flex items-center justify-center text-champagne-400 shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-semibold text-white">Estudio Jurídico</p>
+                                    <p class="text-sm text-slate-400">Av. del Libertador 498, Piso 18<br/>Buenos Aires, Argentina</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-obsidian-800 border border-cyber-400/30 flex items-center justify-center text-cyber-400 shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-semibold text-white">Correo Electrónico</p>
+                                    <p class="text-sm text-slate-400">contacto@rotelacabral.com.ar</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-obsidian-800 border border-champagne-500/30 flex items-center justify-center text-champagne-400 shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-semibold text-white">Teléfono / WhatsApp</p>
+                                    <p class="text-sm text-slate-400">+54 9 11 5555-0192</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formulario -->
+                    <div class="lg:col-span-7 reveal" style="transition-delay: 150ms;">
+                        <form id="contact-form" class="glass-card rounded-3xl p-8 sm:p-10 space-y-6">
+                            <div class="grid sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-xs uppercase tracking-wider text-slate-300 mb-2">Nombre Completo</label>
+                                    <input type="text" required placeholder="Ej. Martín Gómez" class="w-full px-4 py-3.5 rounded-xl bg-obsidian-900/80 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-champagne-400 transition-colors">
+                                </div>
+                                <div>
+                                    <label class="block text-xs uppercase tracking-wider text-slate-300 mb-2">Correo Electrónico</label>
+                                    <input type="email" required placeholder="correo@ejemplo.com" class="w-full px-4 py-3.5 rounded-xl bg-obsidian-900/80 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-champagne-400 transition-colors">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider text-slate-300 mb-2">Área de Consulta</label>
+                                <select class="w-full px-4 py-3.5 rounded-xl bg-obsidian-900/80 border border-white/10 text-white focus:outline-none focus:border-champagne-400 transition-colors">
+                                    <option value="Civil y Comercial">Derecho Civil y Comercial</option>
+                                    <option value="Penal Económico">Derecho Penal Económico</option>
+                                    <option value="Corporativo">Derecho Corporativo y Contratos</option>
+                                    <option value="Laboral">Derecho Laboral</option>
+                                    <option value="Digital e IA">Derecho Digital, IA y Protección de Datos</option>
+                                    <option value="Litigios">Litigios de Alta Complejidad</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs uppercase tracking-wider text-slate-300 mb-2">Detalle de su consulta</label>
+                                <textarea rows="4" required placeholder="Describa brevemente su situación legal..." class="w-full px-4 py-3.5 rounded-xl bg-obsidian-900/80 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-champagne-400 transition-colors resize-none"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-champagne-500 to-champagne-400 text-obsidian-950 font-semibold text-sm uppercase tracking-wider hover:shadow-[0_0_25px_rgba(212,175,55,0.4)] transition-all">
+                                Enviar Consulta Confidencial
+                            </button>
+
+                            <!-- Mensaje de confirmación (sin alert) -->
+                            <div id="form-success" class="hidden p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-sm text-center">
+                                Su consulta ha sido enviada con éxito. El equipo de la Dra. Evelyn Rocio Rotela Cabral se pondrá en contacto a la brevedad.
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/10 bg-obsidian-950/90 py-12 px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 flex items-center justify-center rounded-lg bg-obsidian-800 border border-champagne-500/40">
+                    <span class="font-serif text-xs font-bold text-gold-gradient">ERRC</span>
+                </div>
+                <div>
+                    <p class="font-serif text-sm text-white font-semibold">Evelyn Rocio Rotela Cabral</p>
+                    <p class="text-[11px] text-slate-400">Abogada · Diploma de Honor UBA</p>
+                </div>
+            </div>
+
+            <p class="text-xs text-slate-500 text-center md:text-right">
+                © 2026 Estudio Jurídico E. R. Rotela Cabral. Todos los derechos reservados.<br/>
+                Buenos Aires, Argentina.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         ASISTENTE VIRTUAL LEGAL (BOT DE IA FLOTANTE)
+         ========================================== -->
+    
+    <!-- Botón Flotante -->
+    <button id="ai-chat-toggle" onclick="toggleAIChat()" aria-label="Abrir Asistente Legal IA" class="fixed bottom-6 right-6 z-50 w-16 h-16 rounded-full bg-gradient-to-br from-champagne-400 to-champagne-600 text-obsidian-950 shadow-[0_0_30px_rgba(212,175,55,0.45)] flex items-center justify-center hover:scale-110 transition-transform duration-300 group">
+        <svg id="chat-icon-open" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+        </svg>
+        <svg id="chat-icon-close" class="w-7 h-7 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+        <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-cyber-400 border-2 border-obsidian-950 animate-pulse"></span>
+    </button>
+
+    <!-- Ventana de Chat Futurista -->
+    <div id="ai-chat-window" class="fixed bottom-24 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-[390px] h-[540px] max-h-[75vh] rounded-3xl glass-card border border-champagne-500/40 flex flex-col overflow-hidden hidden shadow-2xl">
+        
+        <!-- Cabecera del Chat -->
+        <div class="p-4 bg-obsidian-900/90 border-b border-white/10 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-cyber-500/20 border border-cyber-400/50 flex items-center justify-center text-cyber-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                </div>
+                <div>
+                    <h4 class="text-sm font-semibold text-white">Asistente Legal IA</h4>
+                    <p class="text-[10px] text-cyber-400 flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> En línea · ERRC Studio
+                    </p>
+                </div>
+            </div>
+            <button onclick="toggleAIChat()" class="text-slate-400 hover:text-white p-1">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+
+        <!-- Mensajes del Chat -->
+        <div id="chat-messages" class="flex-1 p-4 overflow-y-auto space-y-4 chat-scroll bg-obsidian-950/60">
+            <!-- Mensaje de bienvenida -->
+            <div class="flex flex-col items-start">
+                <div class="max-w-[88%] rounded-2xl rounded-tl-none bg-obsidian-800/90 border border-white/10 px-4 py-3 text-sm text-slate-200 leading-relaxed">
+                    ¡Hola! Soy el asistente virtual del Estudio Jurídico de la <strong class="text-champagne-300">Dra. Evelyn Rocio Rotela Cabral</strong>. Puedo responder dudas legales básicas o brindarle información sobre el estudio. <br/><br/>
+                    <span class="text-[11px] text-slate-400 italic">*Nota: Mis respuestas son orientativas y no reemplazan el asesoramiento jurídico formal.</span>
+                </div>
+            </div>
+
+            <!-- Preguntas Rápidas -->
+            <div class="flex flex-wrap gap-2 pt-1">
+                <button onclick="sendQuickQuestion('¿Cuál fue su promedio en la UBA?')" class="text-xs px-3 py-1.5 rounded-full bg-obsidian-800 hover:bg-champagne-500/20 border border-champagne-500/30 text-champagne-300 transition-colors">
+                    ¿Promedio en la UBA?
+                </button>
+                <button onclick="sendQuickQuestion('¿Qué áreas cubre?')" class="text-xs px-3 py-1.5 rounded-full bg-obsidian-800 hover:bg-cyber-500/20 border border-cyber-400/30 text-cyber-400 transition-colors">
+                    ¿Qué áreas cubre?
+                </button>
+                <button onclick="sendQuickQuestion('¿Cómo agendar una consulta?')" class="text-xs px-3 py-1.5 rounded-full bg-obsidian-800 hover:bg-champagne-500/20 border border-champagne-500/30 text-champagne-300 transition-colors">
+                    ¿Cómo agendar?
+                </button>
+                <button onclick="sendQuickQuestion('Tengo un problema laboral')" class="text-xs px-3 py-1.5 rounded-full bg-obsidian-800 hover:bg-cyber-500/20 border border-cyber-400/30 text-cyber-400 transition-colors">
+                    Problema laboral
+                </button>
+            </div>
+        </div>
+
+        <!-- Input del Chat -->
+        <form id="chat-form" class="p-3 bg-obsidian-900/90 border-t border-white/10 flex items-center gap-2">
+            <input id="chat-input" type="text" placeholder="Escriba su consulta legal..." autocomplete="off" class="flex-1 bg-obsidian-800/80 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-champagne-400 transition-colors">
+            <button type="submit" aria-label="Enviar mensaje" class="w-10 h-10 rounded-xl bg-champagne-500 text-obsidian-950 flex items-center justify-center hover:bg-champagne-400 transition-colors shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+            </button>
+        </form>
+    </div>
+
+    <!-- JavaScript Principal -->
+    <script>
+        // 1. Navbar sticky con fondo al hacer scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 40) {
+                navbar.classList.add('bg-obsidian-950/85', 'backdrop-blur-xl', 'border-white/10', 'shadow-lg');
+                navbar.classList.remove('border-transparent');
+            } else {
+                navbar.classList.remove('bg-obsidian-950/85', 'backdrop-blur-xl', 'border-white/10', 'shadow-lg');
+                navbar.classList.add('border-transparent');
+            }
+        });
+
+        // 2. Menú móvil
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 3. Animaciones Reveal al hacer scroll (Intersection Observer)
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // 4. Contadores numéricos animados
+        const counterObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = parseFloat(el.getAttribute('data-target'));
+                    const decimals = parseInt(el.getAttribute('data-decimals') || '0');
+                    const suffix = el.getAttribute('data-suffix') || '';
+                    const duration = 1800;
+                    const startTime = performance.now();
+
+                    const updateCounter = (currentTime) => {
+                        const elapsed = currentTime - startTime;
+                        const progress = Math.min(elapsed / duration, 1);
+                        const eased = 1 - Math.pow(1 - progress, 3);
+                        const current = target * eased;
+                        el.textContent = current.toFixed(decimals) + suffix;
+                        if (progress < 1) {
+                            requestAnimationFrame(updateCounter);
+                        } else {
+                            el.textContent = target.toFixed(decimals) + suffix;
+                        }
+                    };
+                    requestAnimationFrame(updateCounter);
+                    observer.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
+
+        // 5. Formulario de Contacto
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const successMsg = document.getElementById('form-success');
+            successMsg.classList.remove('hidden');
+            this.reset();
+            setTimeout(() => successMsg.classList.add('hidden'), 6000);
+        });
+
+        // 6. Lógica del Bot de IA Legal Flotante
+        const chatWindow = document.getElementById('ai-chat-window');
+        const iconOpen = document.getElementById('chat-icon-open');
+        const iconClose = document.getElementById('chat-icon-close');
+        const chatMessages = document.getElementById('chat-messages');
+        const chatForm = document.getElementById('chat-form');
+        const chatInput = document.getElementById('chat-input');
+
+        function toggleAIChat() {
+            const isHidden = chatWindow.classList.contains('hidden');
+            if (isHidden) {
+                chatWindow.classList.remove('hidden');
+                iconOpen.classList.add('hidden');
+                iconClose.classList.remove('hidden');
+                chatInput.focus();
+            } else {
+                chatWindow.classList.add('hidden');
+                iconOpen.classList.remove('hidden');
+                iconClose.classList.add('hidden');
+            }
+        }
+
+        function openAIChat() {
+            chatWindow.classList.remove('hidden');
+            iconOpen.classList.add('hidden');
+            iconClose.classList.remove('hidden');
+            chatInput.focus();
+        }
+
+        function appendMessage(text, sender = 'bot') {
+            const wrapper = document.createElement('div');
+            wrapper.className = sender === 'user' ? 'flex flex-col items-end' : 'flex flex-col items-start';
+            
+            const bubble = document.createElement('div');
+            bubble.className = sender === 'user'
+                ? 'max-w-[85%] rounded-2xl rounded-tr-none bg-gradient-to-r from-champagne-500 to-champagne-400 text-obsidian-950 font-medium px-4 py-2.5 text-sm shadow-md'
+                : 'max-w-[88%] rounded-2xl rounded-tl-none bg-obsidian-800/90 border border-white/10 px-4 py-3 text-sm text-slate-200 leading-relaxed';
+            bubble.innerHTML = text;
+            
+            wrapper.appendChild(bubble);
+            chatMessages.appendChild(wrapper);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            const wrapper = document.createElement('div');
+            wrapper.id = 'typing-indicator';
+            wrapper.className = 'flex flex-col items-start';
+            wrapper.innerHTML = `
+                <div class="rounded-2xl rounded-tl-none bg-obsidian-800/90 border border-white/10 px-4 py-3 flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-cyber-400 animate-bounce"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-cyber-400 animate-bounce" style="animation-delay: 0.15s"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-cyber-400 animate-bounce" style="animation-delay: 0.3s"></span>
+                </div>
+            `;
+            chatMessages.appendChild(wrapper);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function removeTypingIndicator() {
+            const el = document.getElementById('typing-indicator');
+            if (el) el.remove();
+        }
+
+        // Respuestas locales de respaldo (por si la API no está disponible)
+        function getFallbackLegalResponse(query) {
+            const q = query.toLowerCase();
+            if (q.includes('promedio') || q.includes('uba') || q.includes('nota') || q.includes('estudió')) {
+                return `La Dra. <strong>Evelyn Rocio Rotela Cabral</strong> egresó de la Facultad de Derecho de la <strong>Universidad de Buenos Aires (UBA)</strong> con un promedio histórico de <strong>9.95 / 10</strong>, el más alto de todo el siglo, obteniendo <strong>Medalla de Oro y Diploma de Honor</strong>.`;
+            }
+            if (q.includes('área') || q.includes('area') || q.includes('especialidad') || q.includes('cubre')) {
+                return `El estudio se especializa en:<br/>• <strong>Derecho Civil y Comercial</strong><br/>• <strong>Derecho Penal Económico</strong><br/>• <strong>Derecho Corporativo y Contratos</strong><br/>• <strong>Derecho Laboral</strong><br/>• <strong>Derecho Digital, IA & Protección de Datos</strong><br/>• <strong>Litigios de Alta Complejidad</strong>.`;
+            }
+            if (q.includes('agendar') || q.includes('turno') || q.includes('contacto') || q.includes('consulta')) {
+                return `Puede agendar una consulta confidencial completando el formulario en la sección <strong>Contacto</strong> de esta página, escribiendo a <strong>contacto@rotelacabral.com.ar</strong> o vía WhatsApp al <strong>+54 9 11 5555-0192</strong>.`;
+            }
+            if (q.includes('laboral') || q.includes('despido') || q.includes('trabajo')) {
+                return `En materia laboral, es fundamental <strong>no firmar ninguna liquidación ni telegrama sin asesoramiento previo</strong>. La Dra. Rotela Cabral puede evaluar su caso para proteger sus derechos e indemnizaciones. <br/><span class="text-[11px] text-slate-400 italic">*Orientación general; cada caso requiere análisis profesional.*</span>`;
+            }
+            return `Gracias por su consulta. La Dra. Evelyn Rocio Rotela Cabral puede brindarle un análisis estratégico y confidencial sobre su situación. Le sugiero dejar sus datos en el formulario de <strong>Contacto</strong> para coordinar una reunión personalizada.<br/><span class="text-[11px] text-slate-400 italic">*Respuesta orientativa.*</span>`;
+        }
+
+        // Llamada a la API de Gemini con respaldo automático
+        async function askLegalAI(userQuery) {
+            showTypingIndicator();
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const systemPrompt = `Eres el asistente virtual oficial del Estudio Jurídico de la Dra. Evelyn Rocio Rotela Cabral, abogada argentina graduada en la Universidad de Buenos Aires (UBA) con el promedio más alto de todo el siglo (9.95/10), Diploma de Honor y Medalla de Oro. Responde siempre en español, de forma hiperprofesional, elegante, concisa y estructurada. Aclara brevemente cuando corresponda que tu respuesta es orientativa y no reemplaza el asesoramiento jurídico formal. Si te preguntan por áreas, menciona: Civil y Comercial, Penal Económico, Corporativo y Contratos, Laboral, Derecho Digital/IA y Litigios de Alta Complejidad.`;
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: userQuery }] }],
+                        systemInstruction: { parts: [{ text: systemPrompt }] }
+                    })
+                });
+                const result = await response.json();
+                const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                removeTypingIndicator();
+                if (text) {
+                    const formatted = text.replace(/\n/g, '<br/>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+                    appendMessage(formatted, 'bot');
+                } else {
+                    appendMessage(getFallbackLegalResponse(userQuery), 'bot');
+                }
+            } catch (error) {
+                removeTypingIndicator();
+                appendMessage(getFallbackLegalResponse(userQuery), 'bot');
+            }
+        }
+
+        chatForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const msg = chatInput.value.trim();
+            if (!msg) return;
+            appendMessage(msg, 'user');
+            chatInput.value = '';
+            askLegalAI(msg);
+        });
+
+        function sendQuickQuestion(question) {
+            appendMessage(question, 'user');
+            askLegalAI(question);
+        }
+    </script>
+</body>
+</html>
